@@ -1,0 +1,563 @@
+
+=========================================================
+[2026-05-10 13:11:28 UTC] starting hourly (/app/hourly_report_job.py)
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/.ivy/cache
+The jars for the packages stored in: /tmp/.ivy/jars
+com.datastax.spark#spark-cassandra-connector_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-97f1efaa-72b1-451b-89f5-261030f0df6a;1.0
+	confs: [default]
+	found com.datastax.spark#spark-cassandra-connector_2.12;3.5.0 in central
+	found com.datastax.spark#spark-cassandra-connector-driver_2.12;3.5.0 in central
+	found org.scala-lang.modules#scala-collection-compat_2.12;2.11.0 in central
+	found com.datastax.oss#java-driver-core-shaded;4.13.0 in central
+	found com.datastax.oss#native-protocol;1.5.0 in central
+	found com.datastax.oss#java-driver-shaded-guava;25.1-jre-graal-sub-1 in central
+	found com.typesafe#config;1.4.1 in central
+	found org.slf4j#slf4j-api;1.7.26 in central
+	found io.dropwizard.metrics#metrics-core;4.1.18 in central
+	found org.hdrhistogram#HdrHistogram;2.1.12 in central
+	found org.reactivestreams#reactive-streams;1.0.3 in central
+	found com.github.stephenc.jcip#jcip-annotations;1.0-1 in central
+	found com.github.spotbugs#spotbugs-annotations;3.1.12 in central
+	found com.google.code.findbugs#jsr305;3.0.2 in central
+	found com.datastax.oss#java-driver-mapper-runtime;4.13.0 in central
+	found com.datastax.oss#java-driver-query-builder;4.13.0 in central
+	found org.apache.commons#commons-lang3;3.10 in central
+	found com.thoughtworks.paranamer#paranamer;2.8 in central
+	found org.scala-lang#scala-reflect;2.12.11 in central
+:: resolution report :: resolve 266ms :: artifacts dl 7ms
+	:: modules in use:
+	com.datastax.oss#java-driver-core-shaded;4.13.0 from central in [default]
+	com.datastax.oss#java-driver-mapper-runtime;4.13.0 from central in [default]
+	com.datastax.oss#java-driver-query-builder;4.13.0 from central in [default]
+	com.datastax.oss#java-driver-shaded-guava;25.1-jre-graal-sub-1 from central in [default]
+	com.datastax.oss#native-protocol;1.5.0 from central in [default]
+	com.datastax.spark#spark-cassandra-connector-driver_2.12;3.5.0 from central in [default]
+	com.datastax.spark#spark-cassandra-connector_2.12;3.5.0 from central in [default]
+	com.github.spotbugs#spotbugs-annotations;3.1.12 from central in [default]
+	com.github.stephenc.jcip#jcip-annotations;1.0-1 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.2 from central in [default]
+	com.thoughtworks.paranamer#paranamer;2.8 from central in [default]
+	com.typesafe#config;1.4.1 from central in [default]
+	io.dropwizard.metrics#metrics-core;4.1.18 from central in [default]
+	org.apache.commons#commons-lang3;3.10 from central in [default]
+	org.hdrhistogram#HdrHistogram;2.1.12 from central in [default]
+	org.reactivestreams#reactive-streams;1.0.3 from central in [default]
+	org.scala-lang#scala-reflect;2.12.11 from central in [default]
+	org.scala-lang.modules#scala-collection-compat_2.12;2.11.0 from central in [default]
+	org.slf4j#slf4j-api;1.7.26 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   19  |   0   |   0   |   0   ||   19  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-97f1efaa-72b1-451b-89f5-261030f0df6a
+	confs: [default]
+	0 artifacts copied, 19 already retrieved (0kB/5ms)
+26/05/10 13:11:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+=== hourly_report processing 2026-05-10 hour=12 UTC ===
+26/05/10 13:11:33 INFO SparkContext: Running Spark version 3.5.1
+26/05/10 13:11:33 INFO SparkContext: OS info Linux, 6.12.68-linuxkit, aarch64
+26/05/10 13:11:33 INFO SparkContext: Java version 11.0.22
+26/05/10 13:11:34 INFO ResourceUtils: ==============================================================
+26/05/10 13:11:34 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/05/10 13:11:34 INFO ResourceUtils: ==============================================================
+26/05/10 13:11:34 INFO SparkContext: Submitted application: hourly_report
+26/05/10 13:11:34 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/05/10 13:11:34 INFO ResourceProfile: Limiting resource is cpu
+26/05/10 13:11:34 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/05/10 13:11:34 INFO SecurityManager: Changing view acls to: root
+26/05/10 13:11:34 INFO SecurityManager: Changing modify acls to: root
+26/05/10 13:11:34 INFO SecurityManager: Changing view acls groups to: 
+26/05/10 13:11:34 INFO SecurityManager: Changing modify acls groups to: 
+26/05/10 13:11:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/05/10 13:11:35 INFO Utils: Successfully started service 'sparkDriver' on port 42717.
+26/05/10 13:11:35 INFO SparkEnv: Registering MapOutputTracker
+26/05/10 13:11:35 INFO SparkEnv: Registering BlockManagerMaster
+26/05/10 13:11:35 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/05/10 13:11:35 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/05/10 13:11:35 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/05/10 13:11:35 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f27b3a2c-6931-4e9d-89a3-28e3d20c3849
+26/05/10 13:11:35 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/05/10 13:11:35 INFO SparkEnv: Registering OutputCommitCoordinator
+26/05/10 13:11:36 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/05/10 13:11:36 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/05/10 13:11:36 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar at spark://45bf237fb0b4:42717/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar at spark://45bf237fb0b4:42717/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar at spark://45bf237fb0b4:42717/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar at spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar at spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar at spark://45bf237fb0b4:42717/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar at spark://45bf237fb0b4:42717/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar at spark://45bf237fb0b4:42717/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar at spark://45bf237fb0b4:42717/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar at spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar at spark://45bf237fb0b4:42717/jars/com.typesafe_config-1.4.1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar at spark://45bf237fb0b4:42717/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar at spark://45bf237fb0b4:42717/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar at spark://45bf237fb0b4:42717/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar at spark://45bf237fb0b4:42717/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar at spark://45bf237fb0b4:42717/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar at spark://45bf237fb0b4:42717/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar at spark://45bf237fb0b4:42717/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar at spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar at file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar at file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar at file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-core-shaded-4.13.0.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar at file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.apache.commons_commons-lang3-3.10.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar at file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.thoughtworks.paranamer_paranamer-2.8.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar at file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang_scala-reflect-2.12.11.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_native-protocol-1.5.0.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar at file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.typesafe_config-1.4.1.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.typesafe_config-1.4.1.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar at file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.slf4j_slf4j-api-1.7.26.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar at file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/io.dropwizard.metrics_metrics-core-4.1.18.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar at file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.hdrhistogram_HdrHistogram-2.1.12.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar at file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.reactivestreams_reactive-streams-1.0.3.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar at file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar at file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.spotbugs_spotbugs-annotations-3.1.12.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar at file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.google.code.findbugs_jsr305-3.0.2.jar
+26/05/10 13:11:36 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-query-builder-4.13.0.jar
+26/05/10 13:11:36 INFO Executor: Starting executor ID driver on host 45bf237fb0b4
+26/05/10 13:11:36 INFO Executor: OS info Linux, 6.12.68-linuxkit, aarch64
+26/05/10 13:11:36 INFO Executor: Java version 11.0.22
+26/05/10 13:11:36 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/05/10 13:11:36 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@769d4346 for default.
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-query-builder-4.13.0.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.hdrhistogram_HdrHistogram-2.1.12.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.typesafe_config-1.4.1.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.typesafe_config-1.4.1.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.thoughtworks.paranamer_paranamer-2.8.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_native-protocol-1.5.0.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-core-shaded-4.13.0.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.spotbugs_spotbugs-annotations-3.1.12.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.google.code.findbugs_jsr305-3.0.2.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/io.dropwizard.metrics_metrics-core-4.1.18.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang_scala-reflect-2.12.11.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.slf4j_slf4j-api-1.7.26.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.apache.commons_commons-lang3-3.10.jar
+26/05/10 13:11:36 INFO Executor: Fetching file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: /tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.reactivestreams_reactive-streams-1.0.3.jar
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO TransportClientFactory: Successfully created connection to 45bf237fb0b4/172.21.0.7:42717 after 14 ms (0 ms spent in bootstraps)
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.thoughtworks.paranamer_paranamer-2.8.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp12682942984014816889.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp12682942984014816889.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.thoughtworks.paranamer_paranamer-2.8.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.thoughtworks.paranamer_paranamer-2.8.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp563065911816106622.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp563065911816106622.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.hdrhistogram_HdrHistogram-2.1.12.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.hdrhistogram_HdrHistogram-2.1.12.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp3298906650939899535.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp3298906650939899535.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.spotbugs_spotbugs-annotations-3.1.12.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.spotbugs_spotbugs-annotations-3.1.12.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp16719992387756545919.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp16719992387756545919.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/io.dropwizard.metrics_metrics-core-4.1.18.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/io.dropwizard.metrics_metrics-core-4.1.18.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.typesafe_config-1.4.1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.typesafe_config-1.4.1.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp10730643926755508612.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp10730643926755508612.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.typesafe_config-1.4.1.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.typesafe_config-1.4.1.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp4806328318573176915.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp4806328318573176915.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp3809461058528930114.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp3809461058528930114.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/org.reactivestreams_reactive-streams-1.0.3.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp14699862927489710590.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp14699862927489710590.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.reactivestreams_reactive-streams-1.0.3.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.reactivestreams_reactive-streams-1.0.3.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp15114945380706138381.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp15114945380706138381.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-query-builder-4.13.0.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-query-builder-4.13.0.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_native-protocol-1.5.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp14724804025115774987.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp14724804025115774987.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_native-protocol-1.5.0.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_native-protocol-1.5.0.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp17463360540351748222.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp17463360540351748222.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/org.apache.commons_commons-lang3-3.10.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp2809898854554212961.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp2809898854554212961.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.apache.commons_commons-lang3-3.10.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.apache.commons_commons-lang3-3.10.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp1305444988942227961.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp1305444988942227961.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp11371595681628368121.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp11371595681628368121.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-core-shaded-4.13.0.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-core-shaded-4.13.0.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.google.code.findbugs_jsr305-3.0.2.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp15836551981616762714.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp15836551981616762714.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.google.code.findbugs_jsr305-3.0.2.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.google.code.findbugs_jsr305-3.0.2.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/org.slf4j_slf4j-api-1.7.26.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp15927226852179601541.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp15927226852179601541.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.slf4j_slf4j-api-1.7.26.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.slf4j_slf4j-api-1.7.26.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/org.scala-lang_scala-reflect-2.12.11.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp821601636238540709.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp821601636238540709.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang_scala-reflect-2.12.11.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/org.scala-lang_scala-reflect-2.12.11.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp8825590834449270859.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp8825590834449270859.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar to class loader default
+26/05/10 13:11:36 INFO Executor: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778418693872
+26/05/10 13:11:36 INFO Utils: Fetching spark://45bf237fb0b4:42717/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp3742229340948446451.tmp
+26/05/10 13:11:36 INFO Utils: /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/fetchFileTemp3742229340948446451.tmp has been previously copied to /tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar
+26/05/10 13:11:36 INFO Executor: Adding file:/tmp/spark-e20b7dd7-7a02-4a03-a94b-e1b1b2fd50b6/userFiles-2e58800f-9861-44f8-9381-50ade133353c/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar to class loader default
+26/05/10 13:11:36 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39655.
+26/05/10 13:11:36 INFO NettyBlockTransferService: Server created on 45bf237fb0b4:39655
+26/05/10 13:11:36 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/05/10 13:11:36 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 45bf237fb0b4, 39655, None)
+26/05/10 13:11:36 INFO BlockManagerMasterEndpoint: Registering block manager 45bf237fb0b4:39655 with 127.2 MiB RAM, BlockManagerId(driver, 45bf237fb0b4, 39655, None)
+26/05/10 13:11:36 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 45bf237fb0b4, 39655, None)
+26/05/10 13:11:36 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 45bf237fb0b4, 39655, None)
+    -> 589 events in this partition
+    -> 42 domains in report
+    Top 5 domains by pages_created:
++---------------------+-------------+------------------+--------------+
+|domain               |pages_created|bot_percent       |unique_authors|
++---------------------+-------------+------------------+--------------+
+|zh.wikisource.org    |286          |100.0             |1             |
+|commons.wikimedia.org|201          |40.298507462686565|20            |
+|en.wikisource.org    |16           |0.0               |1             |
+|www.wikidata.org     |14           |0.0               |13            |
+|en.wikipedia.org     |9            |0.0               |8             |
++---------------------+-------------+------------------+--------------+
+only showing top 5 rows
+
+=== hourly_report done: wrote 42 rows ===
+[2026-05-10 13:11:45 UTC] hourly finished OK
+
+=========================================================
+[2026-05-13 16:35:33 UTC] starting hourly (/app/hourly_report_job.py)
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/.ivy/cache
+The jars for the packages stored in: /tmp/.ivy/jars
+com.datastax.spark#spark-cassandra-connector_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-c39c949c-724e-4942-a964-e4754e407ca5;1.0
+	confs: [default]
+	found com.datastax.spark#spark-cassandra-connector_2.12;3.5.0 in central
+	found com.datastax.spark#spark-cassandra-connector-driver_2.12;3.5.0 in central
+	found org.scala-lang.modules#scala-collection-compat_2.12;2.11.0 in central
+	found com.datastax.oss#java-driver-core-shaded;4.13.0 in central
+	found com.datastax.oss#native-protocol;1.5.0 in central
+	found com.datastax.oss#java-driver-shaded-guava;25.1-jre-graal-sub-1 in central
+	found com.typesafe#config;1.4.1 in central
+	found org.slf4j#slf4j-api;1.7.26 in central
+	found io.dropwizard.metrics#metrics-core;4.1.18 in central
+	found org.hdrhistogram#HdrHistogram;2.1.12 in central
+	found org.reactivestreams#reactive-streams;1.0.3 in central
+	found com.github.stephenc.jcip#jcip-annotations;1.0-1 in central
+	found com.github.spotbugs#spotbugs-annotations;3.1.12 in central
+	found com.google.code.findbugs#jsr305;3.0.2 in central
+	found com.datastax.oss#java-driver-mapper-runtime;4.13.0 in central
+	found com.datastax.oss#java-driver-query-builder;4.13.0 in central
+	found org.apache.commons#commons-lang3;3.10 in central
+	found com.thoughtworks.paranamer#paranamer;2.8 in central
+	found org.scala-lang#scala-reflect;2.12.11 in central
+downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.26/slf4j-api-1.7.26.jar ...
+	[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.26!slf4j-api.jar (82ms)
+:: resolution report :: resolve 1870ms :: artifacts dl 90ms
+	:: modules in use:
+	com.datastax.oss#java-driver-core-shaded;4.13.0 from central in [default]
+	com.datastax.oss#java-driver-mapper-runtime;4.13.0 from central in [default]
+	com.datastax.oss#java-driver-query-builder;4.13.0 from central in [default]
+	com.datastax.oss#java-driver-shaded-guava;25.1-jre-graal-sub-1 from central in [default]
+	com.datastax.oss#native-protocol;1.5.0 from central in [default]
+	com.datastax.spark#spark-cassandra-connector-driver_2.12;3.5.0 from central in [default]
+	com.datastax.spark#spark-cassandra-connector_2.12;3.5.0 from central in [default]
+	com.github.spotbugs#spotbugs-annotations;3.1.12 from central in [default]
+	com.github.stephenc.jcip#jcip-annotations;1.0-1 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.2 from central in [default]
+	com.thoughtworks.paranamer#paranamer;2.8 from central in [default]
+	com.typesafe#config;1.4.1 from central in [default]
+	io.dropwizard.metrics#metrics-core;4.1.18 from central in [default]
+	org.apache.commons#commons-lang3;3.10 from central in [default]
+	org.hdrhistogram#HdrHistogram;2.1.12 from central in [default]
+	org.reactivestreams#reactive-streams;1.0.3 from central in [default]
+	org.scala-lang#scala-reflect;2.12.11 from central in [default]
+	org.scala-lang.modules#scala-collection-compat_2.12;2.11.0 from central in [default]
+	org.slf4j#slf4j-api;1.7.26 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   19  |   1   |   1   |   0   ||   19  |   1   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-c39c949c-724e-4942-a964-e4754e407ca5
+	confs: [default]
+	1 artifacts copied, 18 already retrieved (40kB/8ms)
+26/05/13 16:35:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+=== hourly_report processing 2026-05-13 hour=15 UTC ===
+26/05/13 16:35:37 INFO SparkContext: Running Spark version 3.5.1
+26/05/13 16:35:37 INFO SparkContext: OS info Linux, 6.12.68-linuxkit, aarch64
+26/05/13 16:35:37 INFO SparkContext: Java version 11.0.22
+26/05/13 16:35:37 INFO ResourceUtils: ==============================================================
+26/05/13 16:35:37 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/05/13 16:35:37 INFO ResourceUtils: ==============================================================
+26/05/13 16:35:37 INFO SparkContext: Submitted application: hourly_report
+26/05/13 16:35:37 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/05/13 16:35:37 INFO ResourceProfile: Limiting resource is cpu
+26/05/13 16:35:37 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/05/13 16:35:37 INFO SecurityManager: Changing view acls to: root
+26/05/13 16:35:37 INFO SecurityManager: Changing modify acls to: root
+26/05/13 16:35:37 INFO SecurityManager: Changing view acls groups to: 
+26/05/13 16:35:37 INFO SecurityManager: Changing modify acls groups to: 
+26/05/13 16:35:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/05/13 16:35:37 INFO Utils: Successfully started service 'sparkDriver' on port 46639.
+26/05/13 16:35:37 INFO SparkEnv: Registering MapOutputTracker
+26/05/13 16:35:37 INFO SparkEnv: Registering BlockManagerMaster
+26/05/13 16:35:37 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/05/13 16:35:37 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/05/13 16:35:37 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/05/13 16:35:37 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f87a48a3-368d-4512-8356-9fc652edb862
+26/05/13 16:35:37 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/05/13 16:35:37 INFO SparkEnv: Registering OutputCommitCoordinator
+26/05/13 16:35:37 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/05/13 16:35:37 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/05/13 16:35:37 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar at spark://63a6e1b160e2:46639/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar at spark://63a6e1b160e2:46639/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar at spark://63a6e1b160e2:46639/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar at spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar at spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar at spark://63a6e1b160e2:46639/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar at spark://63a6e1b160e2:46639/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar at spark://63a6e1b160e2:46639/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar at spark://63a6e1b160e2:46639/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar at spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar at spark://63a6e1b160e2:46639/jars/com.typesafe_config-1.4.1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar at spark://63a6e1b160e2:46639/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar at spark://63a6e1b160e2:46639/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar at spark://63a6e1b160e2:46639/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar at spark://63a6e1b160e2:46639/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar at spark://63a6e1b160e2:46639/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar at spark://63a6e1b160e2:46639/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar at spark://63a6e1b160e2:46639/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar at spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar at file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar at file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar at file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-core-shaded-4.13.0.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar at file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.apache.commons_commons-lang3-3.10.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar at file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.thoughtworks.paranamer_paranamer-2.8.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar at file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang_scala-reflect-2.12.11.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_native-protocol-1.5.0.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar at file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.typesafe_config-1.4.1.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.typesafe_config-1.4.1.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar at file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.slf4j_slf4j-api-1.7.26.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar at file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/io.dropwizard.metrics_metrics-core-4.1.18.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar at file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.hdrhistogram_HdrHistogram-2.1.12.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar at file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.reactivestreams_reactive-streams-1.0.3.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar at file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar at file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.spotbugs_spotbugs-annotations-3.1.12.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar at file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.google.code.findbugs_jsr305-3.0.2.jar
+26/05/13 16:35:37 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar at file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Copying /tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-query-builder-4.13.0.jar
+26/05/13 16:35:37 INFO Executor: Starting executor ID driver on host 63a6e1b160e2
+26/05/13 16:35:37 INFO Executor: OS info Linux, 6.12.68-linuxkit, aarch64
+26/05/13 16:35:37 INFO Executor: Java version 11.0.22
+26/05/13 16:35:37 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/05/13 16:35:37 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@24e645e for default.
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-query-builder-4.13.0.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.hdrhistogram_HdrHistogram-2.1.12.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.typesafe_config-1.4.1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.typesafe_config-1.4.1.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.typesafe_config-1.4.1.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.thoughtworks.paranamer_paranamer-2.8.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.thoughtworks.paranamer_paranamer-2.8.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_native-protocol-1.5.0.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_native-protocol-1.5.0.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-core-shaded-4.13.0.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.spotbugs_spotbugs-annotations-3.1.12.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.2.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.google.code.findbugs_jsr305-3.0.2.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/io.dropwizard.metrics_metrics-core-4.1.18.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/org.scala-lang_scala-reflect-2.12.11.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang_scala-reflect-2.12.11.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/org.slf4j_slf4j-api-1.7.26.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.slf4j_slf4j-api-1.7.26.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/org.apache.commons_commons-lang3-3.10.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.apache.commons_commons-lang3-3.10.jar
+26/05/13 16:35:37 INFO Executor: Fetching file:///tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: /tmp/.ivy/jars/org.reactivestreams_reactive-streams-1.0.3.jar has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.reactivestreams_reactive-streams-1.0.3.jar
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO TransportClientFactory: Successfully created connection to 63a6e1b160e2/172.21.0.8:46639 after 12 ms (0 ms spent in bootstraps)
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp739956625585783339.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp739956625585783339.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.stephenc.jcip_jcip-annotations-1.0-1.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/org.scala-lang_scala-reflect-2.12.11.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/org.scala-lang_scala-reflect-2.12.11.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp1612328324997135520.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp1612328324997135520.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang_scala-reflect-2.12.11.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang_scala-reflect-2.12.11.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/org.hdrhistogram_HdrHistogram-2.1.12.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp3993638199660933091.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp3993638199660933091.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.hdrhistogram_HdrHistogram-2.1.12.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.hdrhistogram_HdrHistogram-2.1.12.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.thoughtworks.paranamer_paranamer-2.8.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.thoughtworks.paranamer_paranamer-2.8.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp4367790476675891888.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp4367790476675891888.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.thoughtworks.paranamer_paranamer-2.8.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.thoughtworks.paranamer_paranamer-2.8.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.typesafe_config-1.4.1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.typesafe_config-1.4.1.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp16784239771762046933.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp16784239771762046933.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.typesafe_config-1.4.1.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.typesafe_config-1.4.1.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/org.apache.commons_commons-lang3-3.10.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/org.apache.commons_commons-lang3-3.10.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp16413695907588923893.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp16413695907588923893.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.apache.commons_commons-lang3-3.10.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.apache.commons_commons-lang3-3.10.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.google.code.findbugs_jsr305-3.0.2.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.google.code.findbugs_jsr305-3.0.2.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp11449957335431313149.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp11449957335431313149.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.google.code.findbugs_jsr305-3.0.2.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.google.code.findbugs_jsr305-3.0.2.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/org.slf4j_slf4j-api-1.7.26.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/org.slf4j_slf4j-api-1.7.26.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp4945297647361915829.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp4945297647361915829.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.slf4j_slf4j-api-1.7.26.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.slf4j_slf4j-api-1.7.26.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp12433837637071745886.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp12433837637071745886.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-mapper-runtime-4.13.0.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp9065155696831379518.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp9065155696831379518.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.scala-lang.modules_scala-collection-compat_2.12-2.11.0.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.github.spotbugs_spotbugs-annotations-3.1.12.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp10400176197194617520.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp10400176197194617520.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.spotbugs_spotbugs-annotations-3.1.12.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.github.spotbugs_spotbugs-annotations-3.1.12.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/io.dropwizard.metrics_metrics-core-4.1.18.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp6173979839348215331.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp6173979839348215331.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/io.dropwizard.metrics_metrics-core-4.1.18.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/io.dropwizard.metrics_metrics-core-4.1.18.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp8379438121442430796.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp8379438121442430796.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector-driver_2.12-3.5.0.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-query-builder-4.13.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp165869046545073511.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp165869046545073511.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-query-builder-4.13.0.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-query-builder-4.13.0.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp7761359910809952661.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp7761359910809952661.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-shaded-guava-25.1-jre-graal-sub-1.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_native-protocol-1.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_native-protocol-1.5.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp5052664692155649490.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp5052664692155649490.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_native-protocol-1.5.0.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_native-protocol-1.5.0.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp9540809721754011447.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp9540809721754011447.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.spark_spark-cassandra-connector_2.12-3.5.0.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/org.reactivestreams_reactive-streams-1.0.3.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/org.reactivestreams_reactive-streams-1.0.3.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp15238262467477947860.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp15238262467477947860.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.reactivestreams_reactive-streams-1.0.3.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/org.reactivestreams_reactive-streams-1.0.3.jar to class loader default
+26/05/13 16:35:37 INFO Executor: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar with timestamp 1778690137229
+26/05/13 16:35:37 INFO Utils: Fetching spark://63a6e1b160e2:46639/jars/com.datastax.oss_java-driver-core-shaded-4.13.0.jar to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp2782520822871778874.tmp
+26/05/13 16:35:37 INFO Utils: /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/fetchFileTemp2782520822871778874.tmp has been previously copied to /tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-core-shaded-4.13.0.jar
+26/05/13 16:35:37 INFO Executor: Adding file:/tmp/spark-8b358f38-12db-4534-8284-1386cb6122ad/userFiles-1d3c8637-71eb-46d1-b82a-b4b4bd818a09/com.datastax.oss_java-driver-core-shaded-4.13.0.jar to class loader default
+26/05/13 16:35:37 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45645.
+26/05/13 16:35:37 INFO NettyBlockTransferService: Server created on 63a6e1b160e2:45645
+26/05/13 16:35:37 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/05/13 16:35:37 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 63a6e1b160e2, 45645, None)
+26/05/13 16:35:37 INFO BlockManagerMasterEndpoint: Registering block manager 63a6e1b160e2:45645 with 127.2 MiB RAM, BlockManagerId(driver, 63a6e1b160e2, 45645, None)
+26/05/13 16:35:37 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 63a6e1b160e2, 45645, None)
+26/05/13 16:35:37 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 63a6e1b160e2, 45645, None)
+    -> 0 events in this partition
+    -> nothing to aggregate, exiting
+[2026-05-13 16:35:40 UTC] hourly finished OK
